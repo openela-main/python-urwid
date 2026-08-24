@@ -1,6 +1,6 @@
 Name:          python-urwid
 Version:       1.3.1
-Release:       4%{?dist}
+Release:       5%{?dist}
 Summary:       Console user interface library
 
 License:       LGPLv2+
@@ -15,6 +15,10 @@ Patch1:        python-urwid-test_vterm-NUL.patch
 
 # https://github.com/urwid/urwid/commit/4b0ed8b6030450e6d99909a7c683e9642e546387
 Patch2:        python-urwid-test_event_loops.patch
+
+# https://issues.redhat.com/browse/RHEL-212562
+# https://github.com/urwid/urwid/commit/1a2fda3470be49c1ada06b6f262c0456ec957df5
+Patch3:        python-urwid-1.3.1-CVE-2026-9323.patch
 
 %global _description\
 Urwid is a Python library for making text console applications.  It has\
@@ -41,6 +45,7 @@ BuildRequires: %{_bindir}/2to3
 %patch0 -p1
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
 find urwid -type f -name "*.py" -exec sed -i -e '/^#!\//, 1d' {} \;
 find urwid -type f -name "*.py" -exec chmod 644 {} \;
 
@@ -62,6 +67,10 @@ find examples -type f -exec chmod 0644 \{\} \;
 %{python3_sitearch}/urwid-%{version}*.egg-info
 
 %changelog
+* Tue Jul 21 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.3.1-5
+- Use secure random session identifiers in web display (CVE-2026-9323)
+- Resolves: RHEL-212562
+
 * Thu May 31 2018 Petr Viktorin <pviktori@redhat.com> - 1.3.1-4
 - Remove Python 2 subpackage
   https://bugzilla.redhat.com/show_bug.cgi?id=1567166
