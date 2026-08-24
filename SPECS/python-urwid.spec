@@ -4,12 +4,15 @@
 
 Name:          python-%{srcname}
 Version:       2.1.2
-Release:       4%{?dist}
+Release:       4%{?dist}.1
 Summary:       Console user interface library
 
 License:       LGPLv2+
 URL:           http://excess.org/urwid/
 Source0:       %{pypi_source urwid}
+
+# https://github.com/urwid/urwid/commit/1a2fda3470be49c1ada06b6f262c0456ec957df5
+Patch0:        python-urwid-2.1.2-CVE-2026-9323.patch
 
 %global _description\
 Urwid is a Python library for making text console applications.  It has\
@@ -34,6 +37,7 @@ BuildRequires: python3-test
 
 %prep
 %setup -q -n %{srcname}-%{version}
+%patch0 -p1
 find urwid -type f -name "*.py" -exec sed -i -e '/^#!\//, 1d' {} \;
 find urwid -type f -name "*.py" -exec chmod 644 {} \;
 
@@ -58,6 +62,11 @@ PYTHON=%{__python3} %{__python3} setup.py test || :
 %{python3_sitearch}/urwid-%{version}*.egg-info/
 
 %changelog
+* Tue Jul 21 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 2.1.2-4.1
+- Fix CVE-2026-9323: use cryptographically secure session identifiers
+  in web display module
+- Resolves: RHEL-212564
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 2.1.2-4
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
