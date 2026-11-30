@@ -4,7 +4,7 @@
 
 Name:          python-%{srcname}
 Version:       2.1.2
-Release:       4%{?dist}.1
+Release:       6%{?dist}
 Summary:       Console user interface library
 
 License:       LGPLv2+
@@ -62,10 +62,15 @@ PYTHON=%{__python3} %{__python3} setup.py test || :
 %{python3_sitearch}/urwid-%{version}*.egg-info/
 
 %changelog
-* Tue Jul 21 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 2.1.2-4.1
-- Fix CVE-2026-9323: use cryptographically secure session identifiers
-  in web display module
-- Resolves: RHEL-212564
+* Mar Oct 27 2026 Maurizio Lombardi <mlombard@redhat.com> - 2.1.2-6
+- Resolves: RHEL-212565
+
+* Mar Oct 27 2026 Maurizio Lombardi <mlombard@redhat.com> - 2.1.2-5
+- Resolves: RHEL-212565
+
+* Mar Oct 27 2026 Maurizio Lombardi <mlombard@redhat.com> - 2.1.2-4.1
+- Fix CVE-2026-9323
+- Resolves: RHEL-212565
 
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 2.1.2-4
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
